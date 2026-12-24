@@ -1,7 +1,7 @@
 import { useId, useRef } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { Eyebrow, Html, Reveal, T, Tilt } from "./ui";
-import { FSSAI, IMAGES, MAPS_LINK, PHONE_DISPLAY, WA_CATALOG, WA_LINK } from "../data";
+import { FSSAI, IMAGES, MAPS_LINK, PHONE_DISPLAY, VALUE_IMAGES, WA_CATALOG, WA_LINK } from "../data";
 import { useLang } from "../store";
 
 /* ---------- rotating text seal ---------- */
@@ -183,14 +183,14 @@ export function Story() {
 export function Values() {
   const { t } = useLang();
   const vals = [
-    ["✳", "v1Title", "v1Desc", "from-honey-light to-honey"],
-    ["⌂", "v2Title", "v2Desc", "from-[#8fd16f] to-leaf"],
-    ["♡", "v3Title", "v3Desc", "from-[#ff9d84] to-chilli"],
+    { icon: "✳", titleKey: "v1Title", descKey: "v1Desc", img: VALUE_IMAGES.transparency, grad: "from-honey-light to-honey", alt: "Clear glass jars of natural honey, turmeric and chilli spice" },
+    { icon: "⌂", titleKey: "v2Title", descKey: "v2Desc", img: VALUE_IMAGES.farming, grad: "from-[#8fd16f] to-leaf", alt: "Freshly harvested Amrapali mangoes and turmeric in a Maharashtra orchard" },
+    { icon: "♡", titleKey: "v3Title", descKey: "v3Desc", img: VALUE_IMAGES.direct, grad: "from-[#ff9d84] to-chilli", alt: "Natural honey jar and kraft spice pouches ready for doorstep order" },
   ];
   return (
     <section className="relative overflow-hidden bg-forest py-24 text-cream sm:py-32">
-      <div className="honeycomb pointer-events-none absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-honey/15 blur-3xl" />
+      <div className="honeycomb pointer-events-none absolute inset-0 opacity-45" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-honey/12 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="max-w-2xl">
           <Eyebrow k="valEyebrow" />
@@ -198,21 +198,38 @@ export function Values() {
             <Html k="valTitle" />
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-7 md:grid-cols-3 [perspective:1400px]">
-          {vals.map(([icon, h, d, g], i) => (
-            <Reveal key={h} delay={i * 0.12}>
-              <Tilt className="h-full rounded-[2rem] border border-honey/20 bg-white/[0.08] p-8" max={12}>
-                <span className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${g} text-3xl text-forest-deep shadow-2xl [transform:translateZ(60px)]`}>
-                  {icon}
-                </span>
-                <h3 className="mt-7 font-display text-2xl font-semibold [transform:translateZ(35px)]">{t(h)}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-cream/75 [transform:translateZ(20px)]">{t(d)}</p>
+        <div className="mt-14 grid gap-8 md:grid-cols-3 [perspective:1400px]">
+          {vals.map((v, i) => (
+            <Reveal key={v.titleKey} delay={i * 0.12}>
+              <Tilt
+                glare={false}
+                className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-honey/30 bg-[#0b2316] p-4 shadow-[0_28px_70px_-28px_rgba(0,0,0,0.75)]"
+                max={9}
+              >
+                <div className="pop relative aspect-[16/10] w-full overflow-hidden rounded-[1.4rem] ring-1 ring-honey/30">
+                  <img
+                    src={v.img}
+                    alt={v.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden
+                    className={`absolute left-3 top-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${v.grad} text-lg font-bold text-forest-deep shadow-lg`}
+                  >
+                    {v.icon}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col px-2 pb-2 pt-6 [transform:translateZ(26px)]">
+                  <h3 className="font-display text-2xl font-semibold text-cream">{t(v.titleKey)}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-cream/80">{t(v.descKey)}</p>
+                </div>
               </Tilt>
             </Reveal>
           ))}
         </div>
         <Reveal className="mt-12">
-          <Html k="certNote" as="p" className="max-w-4xl rounded-2xl border border-honey/25 bg-black/15 p-5 text-sm leading-relaxed text-cream/75 [&_b]:text-honey-light" />
+          <Html k="certNote" as="p" className="max-w-4xl rounded-2xl border border-honey/25 bg-[#081a10] p-5 text-sm leading-relaxed text-cream/80 [&_b]:text-honey-light" />
         </Reveal>
       </div>
     </section>

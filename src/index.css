@@ -249,6 +249,30 @@ div[id] {
     transform: translateX(-50%);
   }
 }
+/* ---------- Hero Watermark & Marquee Band ---------- */
+.hero-watermark {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5rem;
+  transform: translateX(-50%);
+  font-size: clamp(6rem, 21vw, 18rem);
+  color: #f4e6c2;
+  opacity: 0.045;
+  filter: blur(3px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.marquee-band {
+  background: linear-gradient(90deg, #07190f 0%, #10321f 50%, #07190f 100%);
+  border-top: 1px solid rgba(244, 168, 29, 0.45);
+  border-bottom: 1px solid rgba(244, 168, 29, 0.45);
+  color: #ffd77a;
+  box-shadow: 0 -10px 30px rgba(4, 16, 9, 0.45);
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
@@ -259,8 +283,8 @@ div[id] {
 }
 .marquee-track i {
   font-style: normal;
-  color: var(--color-forest);
-  opacity: 0.7;
+  color: #f4a81d;
+  opacity: 0.9;
   margin: 0 1.6rem;
 }
 @keyframes pulse-ring {

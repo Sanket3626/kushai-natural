@@ -31,15 +31,12 @@ export default function Hero() {
     <section ref={ref} id="home" className="grain relative overflow-hidden bg-forest-deep text-cream">
       {/* atmosphere */}
       <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(244,168,29,0.28),transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(90,154,63,0.3),transparent_55%),linear-gradient(180deg,#0a1f14,#12301f)]" />
-        <div className="honeycomb absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]" />
-        <div className="floaty absolute -left-20 top-24 h-72 w-72 rounded-full bg-leaf/25 blur-3xl" />
-        <div className="floaty absolute right-0 top-0 h-80 w-80 rounded-full bg-honey/20 blur-3xl [animation-delay:-3s]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(244,168,29,0.18),transparent_58%),radial-gradient(ellipse_at_12%_88%,rgba(90,154,63,0.22),transparent_56%),linear-gradient(180deg,#081910,#102b1c)]" />
+        <div className="honeycomb absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_72%)]" />
+        <div className="floaty absolute -left-20 top-24 h-72 w-72 rounded-full bg-leaf/20 blur-3xl" />
+        <div className="floaty absolute right-0 top-0 h-80 w-80 rounded-full bg-honey/15 blur-3xl [animation-delay:-3s]" />
       </motion.div>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none font-display text-[22vw] font-bold leading-none tracking-tighter text-white/[0.035]"
-      >
+      <span aria-hidden className="hero-watermark font-display font-bold leading-none tracking-tighter">
         KUSHAI
       </span>
 
@@ -140,8 +137,8 @@ export default function Hero() {
       </motion.div>
 
       {/* marquee band */}
-      <div className="marquee relative overflow-hidden border-y border-forest-deep/20 bg-gradient-to-r from-honey via-honey-light to-honey py-4 text-forest-deep">
-        <div className="marquee-track font-display text-lg font-semibold tracking-[0.18em] whitespace-nowrap sm:text-xl">
+      <div className="marquee marquee-band relative z-20 overflow-hidden py-4">
+        <div className="marquee-track font-display text-base font-semibold tracking-[0.18em] whitespace-nowrap sm:text-lg">
           <Html k="heroBand" className="shrink-0 px-8" />
           <Html k="heroBand" className="shrink-0 px-8" />
           <Html k="heroBand" className="shrink-0 px-8" />

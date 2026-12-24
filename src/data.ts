@@ -4,6 +4,9 @@ import chilli from "./assets/kushai-chilli-powder.jpg";
 import naturalHoney from "./assets/kushai-natural-honey.jpg";
 import pureHoney from "./assets/kushai-pure-honey.jpg";
 import mini from "./assets/kushai-honey-50g.jpg";
+import valTransparency from "./assets/value-transparency.jpg";
+import valFarming from "./assets/value-farming.jpg";
+import valDirect from "./assets/value-direct.jpg";
 
 export const WHATSAPP_NUMBER = "919356966488";
 export const WA_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
@@ -16,6 +19,11 @@ export const PHONE_DISPLAY = "+91 93569 66488";
 export const FSSAI = "21525073001214";
 
 export const IMAGES = { mango, turmeric, chilli, naturalHoney, pureHoney, mini };
+export const VALUE_IMAGES = {
+  transparency: valTransparency,
+  farming: valFarming,
+  direct: valDirect,
+};
 
 export type Category = "produce" | "spices" | "honey";
 
